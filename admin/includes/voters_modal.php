@@ -9,7 +9,14 @@
       </div>
       <div class="modal-body">
         <form class="form-horizontal" method="POST" action="voters_add.php" enctype="multipart/form-data">
-          <div class="form-group">
+        <div class="form-group">
+            <label for="cnic" class="col-sm-3 control-label">CNIC</label>
+
+            <div class="col-sm-9">
+              <input type="text" class="form-control" id="cnic" name="cnic" placeholder = "CNIC Without Dashes" maxlength="13" required>
+            </div>
+          </div>  
+        <div class="form-group">
             <label for="firstname" class="col-sm-3 control-label">Firstname</label>
 
             <div class="col-sm-9">

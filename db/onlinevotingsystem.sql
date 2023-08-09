@@ -19,7 +19,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `webbasedonlinevotingsystem`
+-- Database: `onlinevotingsystem`
 --
 
 -- --------------------------------------------------------
@@ -83,8 +83,10 @@ CREATE TABLE `voters` (
   `id` int(11) NOT NULL,
   `voters_id` varchar(15) NOT NULL,
   `password` varchar(60) NOT NULL,
+  `cnic` varchar(13) NOT NULL,
   `firstname` varchar(30) NOT NULL,
   `lastname` varchar(30) NOT NULL,
+  `active` boolean NOT NULL,
   `photo` varchar(150) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -162,6 +164,12 @@ ALTER TABLE `positions`
 --
 ALTER TABLE `voters`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+CREATE UNIQUE INDEX voters_id  
+ON voters (voters_id);
+
+CREATE UNIQUE INDEX cnic  
+ON voters (cnic);
 
 --
 -- AUTO_INCREMENT for table `votes`

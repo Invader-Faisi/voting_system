@@ -56,6 +56,7 @@
                     <th>Firstname</th>
                     <th>Photo</th>
                     <th>Voters ID</th>
+                    <th>Activated</th>
                     <th>Tools</th>
                   </thead>
                   <tbody>
@@ -73,7 +74,9 @@
                             <a href='#edit_photo' data-toggle='modal' class='pull-right photo' data-id='" . $row['id'] . "'><span class='fa fa-edit'></span></a>
                           </td>
                           <td>" . $row['voters_id'] . "</td>
+                          <td class='active-" . $row['id'] . "'>" . ($row['active'] ? 'true' : 'false') . "</td>
                           <td>
+                            <button class='btn btn-success btn-sm activate activate-". $row['id'] . " btn-flat' data-id='" . $row['id'] . "' data-activate='" . ($row['active'] ? 'false' : 'true') . "'>" . ($row['active'] ? "<i class='fa fa-close'></i> Deactivate" : "<i class='fa fa-check'></i> Activate") . "</button>
                             <button class='btn btn-success btn-sm edit btn-flat' data-id='" . $row['id'] . "'><i class='fa fa-edit'></i> Edit</button>
                             <button class='btn btn-danger btn-sm delete btn-flat' data-id='" . $row['id'] . "'><i class='fa fa-trash'></i> Delete</button>
                           </td>
@@ -116,7 +119,33 @@
         getRow(id);
       });
 
+      $(document).on('click', '.activate', function(e) {
+        e.preventDefault();
+        let id = $(this).data('id');
+        let active = $(this).data('activate');
+        activate_voter(id, active);
+      });
     });
+
+    function activate_voter(id, activate){
+      activate = Boolean(activate);
+      $.ajax({
+        type: 'POST',
+        url: 'activate.php',
+        data: {
+          id: id,
+          activate: activate
+        },
+        dataType: 'json',
+        success: function(response) {
+          console.log( response);
+          html_body = (activate ? "<i class='fa fa-close'></i> Deactivate" : "<i class='fa fa-check'></i> Activate");
+          $('.activate-' + id).html(html_body);
+          $('.activate-' + id).data('activate', !activate);
+          $('.active-' + id).html((activate).toString());
+        }
+      });
+    }
 
     function getRow(id) {
       $.ajax({

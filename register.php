@@ -10,10 +10,12 @@ if (isset($_SESSION['voter'])) {
 }
 
 if (isset($_POST['register'])) {
+	$cnic = $_POST['cnic'];
 	$firstname = $_POST['firstname'];
 	$lastname = $_POST['lastname'];
 	$password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 	$filename = $_FILES['photo']['name'];
+	$active = false;
 	if (!empty($filename)) {
 		move_uploaded_file($_FILES['photo']['tmp_name'], 'images/' . $filename);
 	}
@@ -21,12 +23,10 @@ if (isset($_POST['register'])) {
 	$set = '123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 	$voter = substr(str_shuffle($set), 0, 15);
 
-	$sql = "INSERT INTO voters (voters_id, password, firstname, lastname, photo) VALUES ('$voter', '$password', '$firstname', '$lastname', '$filename')";
+	$sql = "INSERT INTO voters (voters_id, password, cnic, firstname, lastname, photo, active) VALUES ('$voter', '$password','$cnic', '$firstname', '$lastname', '$filename', '$active')";
 	if ($conn->query($sql)) {
 		$_SESSION['success'] = 'Registered successfully';
-		if ($row = $conn->query("SELECT * FROM voters WHERE voters_id = '$voter'")->fetch_assoc()){
-			$_SESSION['voter'] = $row['id'];
-		}
+		$_SESSION['register_id'] = $voter;
 	} else {
 		$_SESSION['error'] = $conn->error;
 	}

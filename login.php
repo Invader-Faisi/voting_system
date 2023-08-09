@@ -15,7 +15,11 @@
 		else{
 			$row = $query->fetch_assoc();
 			if(password_verify($password, $row['password'])){
-				$_SESSION['voter'] = $row['id'];
+				if($row['active']) {
+					$_SESSION['voter'] = $row['id'];
+				} else {
+					$_SESSION['error'] = 'Voter is not active, Try after 15 minutes of registration.';
+				}
 			}
 			else{
 				$_SESSION['error'] = 'Incorrect password';

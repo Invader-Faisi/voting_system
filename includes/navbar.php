@@ -19,7 +19,7 @@
           <ul class="dropdown-menu">
             <!-- User image -->
             <li class="user-header">
-              <img src="<?php echo (!empty($voter['photo'])) ? 'images/profile.jpg' . $voter['photo'] : 'images/profile.jpg'; ?>" class="img-circle" alt="Voter Image">
+              <img src="<?php echo (!empty($voter['photo'])) ? 'images/' . $voter['photo'] : 'images/profile.jpg'; ?>" class="img-circle" alt="Voter Image">
             </li>
             <li class="user-footer">
               <div class="pull-left">

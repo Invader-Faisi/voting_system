@@ -7,11 +7,24 @@ if (isset($_SESSION['admin'])) {
 if (isset($_SESSION['voter'])) {
   header('location: home.php');
 }
+if (isset($_SESSION['register_id'])) {
+  $voter = $_SESSION['register_id'];
+}
 ?>
 <?php include 'includes/header.php'; ?>
 
-<body class="hold-transition">
-  <style>
+<body class="hold-transition"  onload="toggle_register()">
+
+<?php
+    if (isset($_SESSION['success'])) {
+        echo "
+  				<div class='callout callout-info text-center mt20'>
+			  		<p>" . $_SESSION['success'] . "</p> 
+			  	</div>
+  			";
+    }
+    ?>
+<style>
     * {
       margin: 0px;
       padding: 0px;
@@ -50,7 +63,9 @@ if (isset($_SESSION['voter'])) {
   </style>
 
   <main class="main">
-    <div>
+  <a href="#register_modal" data-toggle="modal" class="btn btn-default btn-flat d-none" id="registered_toggle">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</a>
+
+  <div>
       <h3>
         Web Based Online Voting System
       </h3>
@@ -73,7 +88,25 @@ if (isset($_SESSION['voter'])) {
       </div>
     </div>
   </main>
-  
+ 
+			<div class="modal fade" id="register_modal">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h4 class="modal-title h2"><?php echo $_SESSION['success'] ?></h4>
+						</div>
+						<div class="modal-body">
+							<div id="register_body">
+								<div class="text-center lead">Your Voters ID is <strong class="ms-4"><?php echo $voter ?></strong></div>
+								<div class="text-center lead">You can use this ID after fifteen minutes (15) reviewd by admin as security purpose to login</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-default btn-flat pull-left" data-dismiss="modal"><i class="fa fa-close"></i> Close</button>
+						</div>
+					</div>
+				</div>
+			</div>
   <?php
   if (isset($_SESSION['error'])) {
     echo "
@@ -88,6 +121,18 @@ if (isset($_SESSION['voter'])) {
   <?php include 'includes/voters_modal.php'; ?>
 
   <?php include 'includes/scripts.php' ?>
+<script>
+  function toggle_register() {
+			<?php
+			if (isset($_SESSION['success'])) {
+			?>
+				document.getElementById('registered_toggle').click()
+			<?php
+				unset($_SESSION['success']);
+			}
+			?>
+		}
+</script>
 </body>
 
 </html>
